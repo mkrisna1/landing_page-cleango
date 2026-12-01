@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f5f8f6;
+  --color-surface: #fff;
+  --color-surface-soft: #fbfdfc;
+  --color-line: #dde6e1;
+  --color-line-soft: #e4ece7;
+  --color-ink: #16231d;
+  --color-ink-soft: #34483e;
+  --color-ink-muted: #596d63;
+  --color-accent: #0a805b;
+  --color-accent-hover: #066647;
+  --color-accent-glow: #baf0d1;
+  --color-accent-soft: #ecf7f1;
+  --color-accent-ring: #81baa4;
+  --color-brand-mark: #26cbbd;
+  --spacing: 1px;
+  --breakpoint-sm: 701px;
+  --breakpoint-md: 981px;
+  --breakpoint-lg: 1151px;
+  --breakpoint-xl: 1441px;
+  --breakpoint-2xl: 1536px;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
+}
+
+@layer base {
+  :root {
+    @apply scroll-pt-[var(--landing-header-height)] text-[75%] [scrollbar-gutter:stable] motion-safe:scroll-smooth;
+    --ui-backdrop: #192c244d;
+    --landing-header-height: 79px;
+
+    @variant max-md {
+      --landing-header-height: 65px;
+    }
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent-ring;
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility enter-on-scroll {
+  @variant motion-safe {
+    @supports (animation-timeline: view()) {
+      animation: enter-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes enter-on-scroll {
+  from {
+    opacity: 0.82;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
